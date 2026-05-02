@@ -1,0 +1,53 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidTelephone(phone) {
+      return phone is string && phone.matches('^\\+216\\d{8}$');
+    }
+
+    function isValidOptionalUrl(url) {
+      return url is string && (url.size() == 0 || url.matches('^https?://.+'));
+    }
+
+    function hasValidTenantFields(data) {
+      return data.keys().hasOnly([
+          'nom',
+          'loyer',
+          'datePaiement',
+          'etatLieuxUrl',
+          'telephone',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.nom is string
+        && data.nom.size() >= 2
+        && data.loyer is number
+        && data.loyer >= 0
+        && data.datePaiement is timestamp
+        && isValidTelephone(data.telephone)
+        && isValidOptionalUrl(data.etatLieuxUrl)
+        && data.notes is string
+        && data.notes.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/locataires/{locataireId} {
+      allow read, delete: if isOwner(userId);
+      allow create: if isOwner(userId) && hasValidTenantFields(request.resource.data);
+      allow update: if isOwner(userId)
+        && hasValidTenantFields(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<nav class="navbar" *ngIf="currentUser()">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <mat-icon class="brand-icon">home</mat-icon>
+      <span class="brand-text">Gestion Immobilière</span>
+    </div>
+    
+    <div class="navbar-actions">
+      <span class="user-email">{{ currentUser()?.email }}</span>
+      <button mat-icon-button (click)="onLogout()" class="logout-btn" title="Déconnexion" aria-label="Se déconnecter">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </div>
+  </div>
+</nav>

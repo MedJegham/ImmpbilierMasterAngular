@@ -1,0 +1,161 @@
+<div class="landing-page">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Application Firebase prête pour la gestion locative</span>
+        </div>
+        
+        <h1 class="hero-title">
+          Suivez vos locataires dans une interface simple et moderne
+        </h1>
+        
+        <p class="hero-subtitle">
+          Centralisez vos locataires, consultez votre revenu mensuel et gérez vos dossiers
+          depuis une seule application Angular connectée à Firebase.
+        </p>
+        
+        <div class="hero-actions">
+          <button mat-raised-button class="cta-primary" routerLink="/register">
+            Commencer gratuitement
+          </button>
+          <button mat-stroked-button class="cta-secondary" routerLink="/login">
+            Se connecter
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <p class="stat-value">Cloud</p>
+            <p class="stat-label">Synchronisation</p>
+          </div>
+          <div class="stat-item">
+            <p class="stat-value">Auth</p>
+            <p class="stat-label">Connexion sécurisée</p>
+          </div>
+          <div class="stat-item">
+            <p class="stat-value">Privé</p>
+            <p class="stat-label">Données par compte</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="fonctionnalites" class="features">
+    <div class="features-container">
+      <div class="section-header">
+        <span class="section-badge">Fonctionnalités</span>
+        <h2 class="section-title">Le flux de travail essentiel, bien exécuté</h2>
+        <p class="section-subtitle">
+          Les écrans et les actions sont alignés sur ce que l'application sait réellement faire.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <mat-icon>dashboard</mat-icon>
+          </div>
+          <h3 class="feature-title">Tableau de bord clair</h3>
+          <p class="feature-description">
+            Consultez immédiatement le nombre de locataires actifs et le revenu mensuel total.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <mat-icon>people</mat-icon>
+          </div>
+          <h3 class="feature-title">Gestion des locataires</h3>
+          <p class="feature-description">
+            Ajoutez, modifiez et supprimez les fiches locataires avec validation des données.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <mat-icon>payments</mat-icon>
+          </div>
+          <h3 class="feature-title">Suivi des loyers</h3>
+          <p class="feature-description">
+            Gardez une vue rapide sur les montants saisis et les prochaines dates de paiement.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <mat-icon>cloud_sync</mat-icon>
+          </div>
+          <h3 class="feature-title">Synchronisation cloud</h3>
+          <p class="feature-description">
+            Vos données sont stockées dans Firestore et restent disponibles sur tous vos appareils.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <mat-icon>shield</mat-icon>
+          </div>
+          <h3 class="feature-title">Accès sécurisé</h3>
+          <p class="feature-description">
+            L'accès au tableau de bord est protégé par Firebase Authentication et des règles Firestore.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <mat-icon>description</mat-icon>
+          </div>
+          <h3 class="feature-title">Documents liés</h3>
+          <p class="feature-description">
+            Chaque locataire peut inclure un lien vers son état des lieux pour un accès direct.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section id="demarrer" class="cta-section">
+    <div class="cta-container">
+      <h2 class="cta-title">Passez de la feuille Excel au tableau de bord</h2>
+      <p class="cta-description">
+        Créez votre compte et commencez à structurer vos données locatives dans un espace dédié.
+      </p>
+      <button mat-raised-button class="cta-button" routerLink="/register">
+        Démarrer maintenant
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <mat-icon>home</mat-icon>
+          </div>
+          <span class="footer-text">Gestion Immobilière</span>
+        </div>
+        
+        <div class="footer-links">
+          <a href="#fonctionnalites" class="footer-link">Fonctionnalités</a>
+          <a href="#demarrer" class="footer-link">Démarrer</a>
+          <a routerLink="/login" class="footer-link">Connexion</a>
+          <a routerLink="/register" class="footer-link">Inscription</a>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © {{ currentYear }} Gestion de Location Immobilière. Tous droits réservés.
+        </p>
+      </div>
+    </div>
+  </footer>
+</div>

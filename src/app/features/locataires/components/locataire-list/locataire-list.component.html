@@ -1,0 +1,42 @@
+<div class="locataire-list">
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p class="loading-text">Chargement des locataires...</p>
+  </div>
+
+  <div *ngIf="!loading && error" class="feedback-state error-state" role="alert" aria-live="polite">
+    <mat-icon class="feedback-icon">error_outline</mat-icon>
+    <h3 class="feedback-title">Chargement impossible</h3>
+    <p class="feedback-description">{{ error }}</p>
+    <button mat-raised-button color="primary" type="button" (click)="onRetry()">
+      Réessayer
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !error && locataires.length === 0 && totalCount > 0 && hasActiveFilters" class="feedback-state filtered-empty-state">
+    <mat-icon class="feedback-icon">search_off</mat-icon>
+    <h3 class="feedback-title">Aucun résultat</h3>
+    <p class="feedback-description">Essayez un autre nom, retirez un filtre ou réinitialisez la recherche.</p>
+    <button mat-stroked-button type="button" (click)="onResetFilters()">
+      Réinitialiser les filtres
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !error && totalCount === 0" class="feedback-state empty-state">
+    <mat-icon class="empty-icon">people_outline</mat-icon>
+    <h3 class="empty-title">Aucun locataire</h3>
+    <p class="empty-description">Commencez par ajouter votre premier locataire</p>
+    <button mat-raised-button color="primary" type="button" (click)="onCreate()" class="empty-action">
+      Ajouter un locataire
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !error && locataires.length > 0" class="cards-grid">
+    <app-locataire-card
+      *ngFor="let locataire of locataires; trackBy: trackByLocataireId"
+      [locataire]="locataire"
+      (edit)="onEdit($event)"
+      (delete)="onDelete($event)"
+    ></app-locataire-card>
+  </div>
+</div>

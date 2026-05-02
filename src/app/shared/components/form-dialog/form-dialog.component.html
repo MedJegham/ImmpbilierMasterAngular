@@ -1,0 +1,19 @@
+<div class="dialog-shell">
+  <div class="dialog-header">
+    <div>
+      <p class="dialog-kicker">Gestion locative</p>
+      <h2 class="dialog-title">{{ dialogTitle }}</h2>
+      <p class="dialog-subtitle">{{ dialogSubtitle }}</p>
+    </div>
+
+    <button mat-icon-button type="button" (click)="onCancel()" aria-label="Fermer la fenêtre">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <app-locataire-form
+    [locataire]="data.locataire"
+    (submitForm)="onSubmit($event)"
+    (cancel)="onCancel()"
+  ></app-locataire-form>
+</div>

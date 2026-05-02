@@ -1,0 +1,110 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard">
+  <div class="dashboard-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h1 class="dashboard-title">Gestion des Locataires</h1>
+        <p class="dashboard-subtitle">Recherchez, filtrez et suivez les dossiers locatifs sans quitter le tableau de bord.</p>
+      </div>
+      <button mat-raised-button color="primary" (click)="onAddNew()" class="add-btn">
+        <mat-icon>add</mat-icon>
+        <span>Nouveau locataire</span>
+      </button>
+    </div>
+
+    <div class="dashboard-tools">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Rechercher un locataire</mat-label>
+        <input
+          matInput
+          [value]="searchTerm()"
+          placeholder="Nom, téléphone, note..."
+          (input)="onSearch($any($event.target).value)"
+          (keyup.escape)="clearSearch()"
+        >
+        <mat-icon matPrefix>search</mat-icon>
+        <button *ngIf="searchTerm()" mat-icon-button matSuffix type="button" (click)="clearSearch()" aria-label="Effacer la recherche">
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <div class="filter-pills" role="group" aria-label="Filtres locataires">
+        <button type="button" class="filter-pill" [class.active]="activeFilter() === 'all'" (click)="setActiveFilter('all')">
+          Tous
+          <span class="filter-count">{{ totalLocataires() }}</span>
+        </button>
+        <button type="button" class="filter-pill" [class.active]="activeFilter() === 'attention'" (click)="setActiveFilter('attention')">
+          À suivre
+          <span class="filter-count">{{ dueSoonLocataires() }}</span>
+        </button>
+        <button type="button" class="filter-pill" [class.active]="activeFilter() === 'missingDocument'" (click)="setActiveFilter('missingDocument')">
+          Sans document
+          <span class="filter-count">{{ missingDocuments() }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-stats">
+    <div class="stat-card">
+      <div class="stat-icon-wrapper primary">
+        <mat-icon class="stat-icon">people</mat-icon>
+      </div>
+      <div class="stat-content">
+        <p class="stat-label">Total locataires</p>
+        <p class="stat-value">{{ totalLocataires() }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrapper success">
+        <mat-icon class="stat-icon">euro</mat-icon>
+      </div>
+      <div class="stat-content">
+        <p class="stat-label">Revenu mensuel</p>
+        <p class="stat-value">{{ formatCurrency(totalRevenu()) }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrapper warning">
+        <mat-icon class="stat-icon">schedule</mat-icon>
+      </div>
+      <div class="stat-content">
+        <p class="stat-label">Paiements à suivre</p>
+        <p class="stat-value">{{ dueSoonLocataires() }}</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon-wrapper slate">
+        <mat-icon class="stat-icon">description</mat-icon>
+      </div>
+      <div class="stat-content">
+        <p class="stat-label">Documents manquants</p>
+        <p class="stat-value">{{ missingDocuments() }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="results-bar">
+      <p class="results-text">{{ resultCount }} résultat{{ resultCount > 1 ? 's' : '' }} affiché{{ resultCount > 1 ? 's' : '' }}</p>
+      <button *ngIf="hasActiveFilters()" mat-button type="button" (click)="resetFilters()">Réinitialiser</button>
+    </div>
+
+    <app-locataire-list
+      [locataires]="filteredLocataires()"
+      [loading]="loading()"
+      [error]="error()"
+      [totalCount]="totalLocataires()"
+      [hasActiveFilters]="hasActiveFilters()"
+      (create)="onAddNew()"
+      (edit)="onEdit($event)"
+      (delete)="onDelete($event)"
+      (retry)="onRetry()"
+      (resetFilters)="resetFilters()"
+    ></app-locataire-list>
+  </div>
+</div>

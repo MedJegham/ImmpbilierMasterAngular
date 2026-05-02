@@ -1,0 +1,57 @@
+.dialog-container {
+  padding: 8px;
+}
+
+.dialog-header {
+  margin-bottom: 20px;
+}
+
+.dialog-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.dialog-content {
+  margin-bottom: 28px;
+}
+
+.dialog-message {
+  font-size: 15px;
+  color: #4b5563;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.cancel-btn,
+.confirm-btn {
+  height: 40px;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.cancel-btn {
+  border-color: #e5e7eb;
+  color: #6b7280;
+
+  &:hover {
+    background: #f9fafb;
+  }
+}
+
+.confirm-btn {
+  background: #ef4444;
+  color: white;
+
+  &:hover {
+    background: #dc2626;
+  }
+}

@@ -1,0 +1,153 @@
+<div class="form-container">
+  <div class="form-header">
+    <div>
+      <p class="form-kicker">Fiche locative</p>
+      <h2 class="form-title">{{ isEditMode ? 'Modifier le locataire' : 'Nouveau locataire' }}</h2>
+      <p class="form-subtitle">Renseignez l'essentiel, puis complétez les détails utiles au quotidien.</p>
+    </div>
+
+    <div class="form-badges">
+      <span class="form-badge">Tunisie {{ phonePrefix }}</span>
+      <span class="form-badge secondary">{{ isEditMode ? 'Mise à jour' : 'Création rapide' }}</span>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="locataire-form">
+    <div class="form-layout">
+      <div class="form-main">
+        <section class="form-section">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">Identité & contact</h3>
+              <p class="section-description">Les informations visibles en premier sur la carte locataire.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Nom du locataire</mat-label>
+              <input matInput formControlName="nom" placeholder="Amine Ben Salah" autocomplete="name">
+              <mat-icon matPrefix>person</mat-icon>
+              <mat-error *ngIf="hasError('nom')">{{ getErrorMessage('nom') }}</mat-error>
+            </mat-form-field>
+
+            <div class="phone-field full-width span-2">
+              <div class="phone-prefix-card">
+                <span class="phone-prefix-label">Préfixe</span>
+                <strong class="phone-prefix-value">{{ phonePrefix }}</strong>
+              </div>
+
+              <mat-form-field appearance="outline" class="phone-input">
+                <mat-label>Numéro local (8 chiffres)</mat-label>
+                <input
+                  matInput
+                  formControlName="telephone"
+                  placeholder="12345678"
+                  maxlength="8"
+                  inputmode="numeric"
+                  autocomplete="tel-national"
+                  (input)="onPhoneInput($event)"
+                >
+                <mat-hint>Le préfixe +216 est ajouté automatiquement</mat-hint>
+                <mat-error *ngIf="hasError('telephone')">{{ getErrorMessage('telephone') }}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">Paiement & documents</h3>
+              <p class="section-description">Gérez la prochaine date de paiement et les pièces jointes utiles.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Montant du loyer</mat-label>
+              <input matInput type="number" formControlName="loyer" placeholder="950">
+              <mat-icon matPrefix>payments</mat-icon>
+              <span matSuffix>TND</span>
+              <mat-error *ngIf="hasError('loyer')">{{ getErrorMessage('loyer') }}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Date de paiement</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="datePaiement">
+              <mat-icon matPrefix>calendar_today</mat-icon>
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+              <mat-error *ngIf="hasError('datePaiement')">{{ getErrorMessage('datePaiement') }}</mat-error>
+            </mat-form-field>
+
+            <div class="date-shortcuts span-2">
+              <button mat-stroked-button type="button" (click)="applyDatePreset('today')">Aujourd'hui</button>
+              <button mat-stroked-button type="button" (click)="applyDatePreset('week')">Dans 7 jours</button>
+              <button mat-stroked-button type="button" (click)="applyDatePreset('monthEnd')">Fin du mois</button>
+            </div>
+
+            <mat-form-field appearance="outline" class="full-width span-2">
+              <mat-label>URL État des lieux (optionnel)</mat-label>
+              <input matInput formControlName="etatLieuxUrl" placeholder="https://example.com/document.pdf" autocomplete="url">
+              <mat-icon matPrefix>link</mat-icon>
+              <button *ngIf="form.get('etatLieuxUrl')?.value" mat-icon-button matSuffix type="button" (click)="clearDocumentUrl()" aria-label="Vider l'URL du document">
+                <mat-icon>close</mat-icon>
+              </button>
+              <mat-hint>Ajoutez un lien PDF si le document est déjà disponible</mat-hint>
+              <mat-error *ngIf="hasError('etatLieuxUrl')">{{ getErrorMessage('etatLieuxUrl') }}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width span-2">
+              <mat-label>Notes internes</mat-label>
+              <textarea matInput formControlName="notes" rows="4" placeholder="Code d'accès, consignes, remarques importantes..."></textarea>
+              <mat-icon matPrefix>notes</mat-icon>
+              <mat-hint align="end">{{ notesRemainingCharacters }} caractères restants</mat-hint>
+              <mat-error *ngIf="hasError('notes')">{{ getErrorMessage('notes') }}</mat-error>
+            </mat-form-field>
+          </div>
+        </section>
+      </div>
+
+      <aside class="form-preview">
+        <p class="preview-kicker">Aperçu rapide</p>
+        <div class="preview-card">
+          <div class="preview-head">
+            <p class="preview-name">{{ form.get('nom')?.value || 'Nouveau locataire' }}</p>
+            <p class="preview-subtitle">Fiche prête à enregistrer</p>
+          </div>
+
+          <div class="preview-row">
+            <span>Téléphone</span>
+            <strong>{{ formattedPhonePreview }}</strong>
+          </div>
+
+          <div class="preview-row">
+            <span>Loyer</span>
+            <strong>{{ formatCurrency(form.get('loyer')?.value) }}</strong>
+          </div>
+
+          <div class="preview-row">
+            <span>Date de paiement</span>
+            <strong>{{ formattedDatePreview }}</strong>
+          </div>
+
+          <div class="preview-row">
+            <span>Document</span>
+            <strong>{{ form.get('etatLieuxUrl')?.value ? 'Ajouté' : 'Optionnel' }}</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="form-actions">
+      <button mat-stroked-button type="button" (click)="onCancel()" [disabled]="loading" class="cancel-btn">
+        Annuler
+      </button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="loading || form.invalid" class="submit-btn">
+        <mat-spinner *ngIf="loading" diameter="20" class="button-spinner"></mat-spinner>
+        <span *ngIf="!loading">{{ isEditMode ? 'Mettre à jour' : 'Ajouter' }}</span>
+      </button>
+    </div>
+  </form>
+</div>
